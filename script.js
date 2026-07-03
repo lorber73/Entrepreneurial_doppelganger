@@ -74,9 +74,43 @@ document.querySelectorAll('[data-close-form]').forEach(b=>b.addEventListener('cl
 modal.addEventListener('click',e=>{if(e.target===modal)closeForm();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeForm();});
 
-document.getElementById('interviewForm').addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target;if(!f.checkValidity()){f.reportValidity();return;}
-  formView.style.display='none';successView.classList.add('show');
+document.getElementById("interviewForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.target;
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  const data = {
+    firstname: form.firstname.value,
+    lastname: form.lastname.value,
+    email: form.email.value,
+    website: form.website.value,
+    password: form.password.value,
+  };
+
+  try {
+    const response = await fetch("https://unternehmer-zwilling.smartfactorylab.ch/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    formView.style.display = "none";
+    successView.classList.add("show");
+  } catch (err) {
+    console.error(err);
+    alert("There was a problem submitting the form.");
+  }
 });
 
 /* ---- scroll reveal ---- */
