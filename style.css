@@ -838,3 +838,83 @@ section {
     opacity: 1;
     transform: none
 }
+/* =========================
+   MODERN AI CHAT INPUT FIX
+   ========================= */
+
+.input-pill {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 0.75rem 0.75rem;
+    border-radius: 9999px;
+
+    background: color-mix(in srgb, var(--color-surface) 92%, white);
+    border: 1px solid var(--color-divider);
+
+    box-shadow:
+        0 10px 30px rgba(16, 35, 63, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+    transition: all 0.25s ease;
+}
+
+/* focus state = AI app feel */
+.input-pill:focus-within {
+    border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-divider));
+    box-shadow:
+        0 16px 50px rgba(16, 35, 63, 0.16),
+        0 0 0 4px color-mix(in srgb, var(--color-primary) 18%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* IMPORTANT: remove native input styling */
+#input {
+    flex: 1;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: var(--text-base);
+    font-weight: 450;
+    color: var(--color-text);
+
+    padding: 0.7rem 0.75rem;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* placeholder = softer AI feel */
+#input::placeholder {
+    color: var(--color-text-faint);
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* send button = tighter + modern */
+.input-pill .btn--primary {
+    border-radius: 9999px;
+    padding: 0.65rem 1.15rem;
+
+    font-weight: 600;
+
+    box-shadow: none;
+    transform: none;
+}
+
+/* subtle hover instead of "jumping" */
+.input-pill .btn--primary:hover {
+    transform: translateY(-1px);
+}
+
+/* optional: make chat feel more app-like */
+.chat {
+    max-width: 900px;
+    margin: 0 auto;
+}
