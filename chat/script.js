@@ -1,3 +1,32 @@
+import { getUserMe, isLoggedIn } from "../javascript/shared.js";
+import { initLanguage, setLanguage, t, updateTranslations } from "../javascript/i18n.js";
+
+initLanguage()
+
+const redirectToLogin = () => {
+    window.location.href = "/login/";
+    console.log("User is not logged in or login expired, redirecting to login page.")
+}
+
+if (!isLoggedIn()) {
+    redirectToLogin()
+}
+
+const user = await getUserMe()
+
+if (user == null) {
+    redirectToLogin()
+}
+
+function setLang(lang) {
+    const r = document.documentElement; r.setAttribute('lang', lang);
+    document.querySelectorAll('.langtog button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+    console.log(lang)
+    setLanguage(lang)
+}
+
+document.querySelectorAll('.langtog button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
 const ZAPIER_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/28103355/42pjrpo/";
 const WS_URL = "wss://unternehmer-zwilling.smartfactorylab.ch/ws";
 
