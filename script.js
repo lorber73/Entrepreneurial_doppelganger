@@ -1,3 +1,5 @@
+import { onStartInterviewClicked } from "./javascript/shared.js";
+
 /* ---- i18n ---- */
 const I18N={
   fr:{
@@ -67,9 +69,8 @@ document.querySelectorAll('.langtog button').forEach(b=>b.addEventListener('clic
 /* ---- modal ---- */
 const modal=document.getElementById('formModal');
 const formView=document.getElementById('formView'), successView=document.getElementById('successView');
-function openForm(){formView.style.display='block';successView.classList.remove('show');modal.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('firstname').focus(),50);}
 function closeForm(){modal.classList.remove('open');document.body.style.overflow='';}
-document.querySelectorAll('[data-open-form]').forEach(b=>b.addEventListener('click',openForm));
+document.querySelectorAll('[data-open-form]').forEach(b=>b.addEventListener('click',onStartInterviewClicked));
 document.querySelectorAll('[data-close-form]').forEach(b=>b.addEventListener('click',closeForm));
 modal.addEventListener('click',e=>{if(e.target===modal)closeForm();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeForm();});
