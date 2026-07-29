@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="#top" class="brand" aria-label="Unternehmerzwilling">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M11 26V12a5 5 0 0 1 5-5"/>
+        <path d="M21 6v14a5 5 0 0 1-5 5"/>
+        <circle cx="11" cy="8" r="3.2"/>
+        <circle cx="21" cy="24" r="3.2"/>
+        <path d="M14.2 8H21" stroke-dasharray="1.5 2"/>
+        <path d="M11 24h6.8" stroke-dasharray="1.5 2"/>
+      </svg>
+      <span>Unternehmer<span style="color:var(--color-primary)">zwilling</span></span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#konzept" data-i18n="nav.concept">Konzept</a>
+      <a href="#ablauf" data-i18n="nav.how">Ablauf</a>
+      <a href="#sicherheit" data-i18n="nav.security">Sicherheit</a>
+      <a href="#projekt" data-i18n="nav.project">Projekt</a>
+    </nav>
+    <div class="controls">
+      <div class="langtog" role="group" aria-label="Sprache / Langue">
+        <button data-lang="de" aria-pressed="true">DE</button>
+        <button data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <button class="icon-btn" data-theme-toggle aria-label="Dunkelmodus umschalten"></button>
+      <button class="btn btn--primary nav-cta" data-open-form data-i18n="Jetzt Interview starten">Jetzt Interview starten</button>
+    </div>
+  </div>
+</header>
+
+<body>
+    <main class="wrap" style="max-width: 760px; display:flex; flex-direction:column; height: calc(100dvh - 4.75rem);">
+        <div style="height: 6rem;"></div>
+        <div class="modal__box">
+            <div id="formView">
+            <div class="modal__head">
+                <h3 id="status" data-i18n="form.title">Aktivierung läuft ...</h3>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../javascript/pages/verify.js"></script>
+</body>
+
+</html>
