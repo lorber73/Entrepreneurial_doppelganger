@@ -1,79 +1,83 @@
 import { onStartInterviewClicked } from "./javascript/shared.js";
 
 /* ---- i18n ---- */
-const I18N={
-  fr:{
-    "nav.concept":"Concept","nav.how":"Déroulement","nav.security":"Sécurité","nav.project":"Projet",
-    "cta.start":"Démarrer l'interview maintenant","cta.learn":"En savoir plus",
-    "hero.eyebrow":"Succession d'entreprise assistée par IA",
-    "hero.title":"Le savoir-faire d'une vie — <em>préservé pour la relève.</em>",
-    "hero.lead":"Le Jumeau de l'entrepreneur est un jumeau numérique de la personnalité entrepreneuriale. Au fil de l'entretien, il capte ce qu'aucun document ne contient.",
-    "stat.kmu":"PME face à la succession (5 ans)","stat.fail":"des successions risquent d'échouer","stat.local":"local & sans connexion réseau",
-    "concept.eyebrow":"Le défi","concept.title":"Quand le savoir part avec la personne, la succession échoue.",
-    "concept.lead":"De nombreuses PME sont bien positionnées, mais pas aptes à la succession. La situation devient critique lorsque le savoir clé de l'entreprise reste indissociable de la personne de l'entrepreneur.",
-    "concept.c1.t":"Savoir expérientiel implicite","concept.c1.p":"Attitudes, principes directeurs et convictions entrepreneuriales — un savoir que les documents classiques ne capturent jamais entièrement.",
-    "concept.c2.t":"Un transfert sous pression","concept.c2.p":"La phase de transmission est serrée. Si le savoir-faire ne passe pas à temps, c'est la pérennité de l'entreprise qui est menacée.",
-    "concept.c3.t":"La vague des baby-boomers","concept.c3.p":"Dans les cinq prochaines années, environ un sixième des PME suisses fera face à un changement de propriétaire et de direction.",
-    "quote.text":"«Les systèmes d'IA et la gestion des connaissances ne sont certainement pas une panacée capable de résoudre des processus de transmission complexes d'un simple clic. Bien conçus, ils ouvrent toutefois des opportunités substantielles.»",
-    "quote.role":"Professeur en conception de systèmes numériques, FHNW — Die Volkswirtschaft, 18 juin 2026",
-    "how.eyebrow":"Comment ça marche","how.title":"Un entretien qui préserve votre ADN entrepreneurial.",
-    "how.lead":"Un agent IA interactif mène, en langage naturel, des entretiens semi-structurés de plusieurs heures — et en modélise un profil de personnalité complet.",
-    "how.s1.t":"L'entretien en dialogue","how.s1.p":"Comme dans une conversation naturelle, l'agent IA mène un entretien semi-structuré de plusieurs heures avec l'entrepreneur sortant.",
-    "how.s2.t":"Comprendre les sources de savoir","how.s2.p":"Les grands modèles de langage traitent non seulement des tableaux structurés, mais aussi des e-mails, des contrats et des documentations de processus.",
-    "how.s3.t":"Modéliser le profil de personnalité","how.s3.p":"Des réponses naît le jumeau numérique : un système d'IA agentique qui documente le savoir implicite et le rend exploitable.",
-    "how.s4.t":"Accompagner la relève","how.s4.p":"Les repreneurs bénéficient d'un soutien concret pour les décisions opérationnelles et stratégiques.",
-    "ctaband.title":"Prêt à préserver votre savoir ?","ctaband.p":"Démarrez l'entretien avec le Jumeau de l'entrepreneur — votre profil est créé en quelques minutes.",
-    "sec.eyebrow":"Protection & sécurité des données","sec.title":"Votre savoir reste chez vous.",
-    "sec.lead":"Plutôt que de recourir à des plateformes cloud externes, le Jumeau de l'entrepreneur adopte une approche plus radicale.",
-    "sec.l1.t":"Modèle de langage local","sec.l1.p":"Le jumeau numérique fonctionne directement sur du matériel d'entreprise protégé.",
-    "sec.l2.t":"Aucune connexion réseau externe","sec.l2.p":"Après l'entraînement, le système fonctionne sans aucune liaison vers l'extérieur.",
-    "sec.l3.t":"Adapté aux PME","sec.l3.p":"L'architecture de sécurité est taillée pour les besoins réels des petites et moyennes entreprises.",
-    "sec.box.t":"Souveraineté by Design","sec.box.p":"Un principe Zero Trust poussé à son terme : vos données ne quittent jamais l'entreprise.",
-    "proj.eyebrow":"Le projet","proj.title":"Au début d'un voyage passionnant.",
-    "proj.lead":"L'étude de faisabilité en cours examine trois volets. Si les résultats confirment les hypothèses, suivra le développement d'une solution logicielle complète — soutenue par Innosuisse, l'agence fédérale pour l'encouragement de l'innovation.",
-    "proj.c1.t":"Comparaison de performance","proj.c1.p":"L'IA comparée aux outils classiques d'analyse de données et de reporting sur des questions concrètes liées à la marche des affaires.",
-    "proj.c2.t":"Entretien & profil","proj.c2.p":"L'agent IA mène des entretiens semi-structurés et en modélise un profil de personnalité de l'entrepreneur.",
-    "proj.c3.t":"Architecture de sécurité","proj.c3.p":"Vérifier si l'architecture locale et cloisonnée répond pleinement aux exigences des PME.",
-    "footer.cite":"D'après : «L'IA peut-elle soutenir la succession d'entreprise ?», Die Volkswirtschaft, 18 juin 2026 — Andreas Lorenz, FHNW.",
-    "form.title":"Démarrer l'interview","form.sub":"Laissez-nous vos coordonnées — nous préparons votre accès à l'entretien.",
-    "form.first":"Prénom","form.last":"Nom","form.email":"Adresse e-mail","form.web":"Site web de l'entreprise","form.submit":"Démarrer l'interview",
-    "form.note":"Vos données sont traitées de manière confidentielle et utilisées uniquement pour la mise en place de l'entretien.",
-    "form.ok.t":"Merci !","form.ok.p":"Vos informations ont bien été reçues. Vous recevrez sous peu un e-mail avec l'accès à votre entretien.","form.ok.close":"Fermer"
+const I18N = {
+  fr: {
+    "nav.concept": "Concept", "nav.how": "Déroulement", "nav.security": "Sécurité", "nav.project": "Projet",
+    "cta.start": "Démarrer l'interview maintenant", "cta.learn": "En savoir plus",
+    "hero.eyebrow": "Succession d'entreprise assistée par IA",
+    "hero.title": "Le savoir-faire d'une vie — <em>préservé pour la relève.</em>",
+    "hero.lead": "Le Jumeau de l'entrepreneur est un jumeau numérique de la personnalité entrepreneuriale. Au fil de l'entretien, il capte ce qu'aucun document ne contient.",
+    "stat.kmu": "PME face à la succession (5 ans)", "stat.fail": "des successions risquent d'échouer", "stat.local": "local & sans connexion réseau",
+    "concept.eyebrow": "Le défi", "concept.title": "Quand le savoir part avec la personne, la succession échoue.",
+    "concept.lead": "De nombreuses PME sont bien positionnées, mais pas aptes à la succession. La situation devient critique lorsque le savoir clé de l'entreprise reste indissociable de la personne de l'entrepreneur.",
+    "concept.c1.t": "Savoir expérientiel implicite", "concept.c1.p": "Attitudes, principes directeurs et convictions entrepreneuriales — un savoir que les documents classiques ne capturent jamais entièrement.",
+    "concept.c2.t": "Un transfert sous pression", "concept.c2.p": "La phase de transmission est serrée. Si le savoir-faire ne passe pas à temps, c'est la pérennité de l'entreprise qui est menacée.",
+    "concept.c3.t": "La vague des baby-boomers", "concept.c3.p": "Dans les cinq prochaines années, environ un sixième des PME suisses fera face à un changement de propriétaire et de direction.",
+    "quote.text": "«Les systèmes d'IA et la gestion des connaissances ne sont certainement pas une panacée capable de résoudre des processus de transmission complexes d'un simple clic. Bien conçus, ils ouvrent toutefois des opportunités substantielles.»",
+    "quote.role": "Professeur en conception de systèmes numériques, FHNW — Die Volkswirtschaft, 18 juin 2026",
+    "how.eyebrow": "Comment ça marche", "how.title": "Un entretien qui préserve votre ADN entrepreneurial.",
+    "how.lead": "Un agent IA interactif mène, en langage naturel, des entretiens semi-structurés de plusieurs heures — et en modélise un profil de personnalité complet.",
+    "how.s1.t": "L'entretien en dialogue", "how.s1.p": "Comme dans une conversation naturelle, l'agent IA mène un entretien semi-structuré de plusieurs heures avec l'entrepreneur sortant.",
+    "how.s2.t": "Comprendre les sources de savoir", "how.s2.p": "Les grands modèles de langage traitent non seulement des tableaux structurés, mais aussi des e-mails, des contrats et des documentations de processus.",
+    "how.s3.t": "Modéliser le profil de personnalité", "how.s3.p": "Des réponses naît le jumeau numérique : un système d'IA agentique qui documente le savoir implicite et le rend exploitable.",
+    "how.s4.t": "Accompagner la relève", "how.s4.p": "Les repreneurs bénéficient d'un soutien concret pour les décisions opérationnelles et stratégiques.",
+    "ctaband.title": "Prêt à préserver votre savoir ?", "ctaband.p": "Démarrez l'entretien avec le Jumeau de l'entrepreneur — votre profil est créé en quelques minutes.",
+    "sec.eyebrow": "Protection & sécurité des données", "sec.title": "Votre savoir reste chez vous.",
+    "sec.lead": "Plutôt que de recourir à des plateformes cloud externes, le Jumeau de l'entrepreneur adopte une approche plus radicale.",
+    "sec.l1.t": "Modèle de langage local", "sec.l1.p": "Le jumeau numérique fonctionne directement sur du matériel d'entreprise protégé.",
+    "sec.l2.t": "Aucune connexion réseau externe", "sec.l2.p": "Après l'entraînement, le système fonctionne sans aucune liaison vers l'extérieur.",
+    "sec.l3.t": "Adapté aux PME", "sec.l3.p": "L'architecture de sécurité est taillée pour les besoins réels des petites et moyennes entreprises.",
+    "sec.box.t": "Souveraineté by Design", "sec.box.p": "Un principe Zero Trust poussé à son terme : vos données ne quittent jamais l'entreprise.",
+    "proj.eyebrow": "Le projet", "proj.title": "Au début d'un voyage passionnant.",
+    "proj.lead": "L'étude de faisabilité en cours examine trois volets. Si les résultats confirment les hypothèses, suivra le développement d'une solution logicielle complète — soutenue par Innosuisse, l'agence fédérale pour l'encouragement de l'innovation.",
+    "proj.c1.t": "Comparaison de performance", "proj.c1.p": "L'IA comparée aux outils classiques d'analyse de données et de reporting sur des questions concrètes liées à la marche des affaires.",
+    "proj.c2.t": "Entretien & profil", "proj.c2.p": "L'agent IA mène des entretiens semi-structurés et en modélise un profil de personnalité de l'entrepreneur.",
+    "proj.c3.t": "Architecture de sécurité", "proj.c3.p": "Vérifier si l'architecture locale et cloisonnée répond pleinement aux exigences des PME.",
+    "footer.cite": "D'après : «L'IA peut-elle soutenir la succession d'entreprise ?», Die Volkswirtschaft, 18 juin 2026 — Andreas Lorenz, FHNW.",
+    "form.title": "Démarrer l'interview", "form.sub": "Laissez-nous vos coordonnées — nous préparons votre accès à l'entretien.",
+    "form.first": "Prénom", "form.last": "Nom", "form.email": "Adresse e-mail", "form.web": "Site web de l'entreprise", "form.submit": "Démarrer l'interview",
+    "form.note": "Vos données sont traitées de manière confidentielle et utilisées uniquement pour la mise en place de l'entretien.",
+    "form.ok.t": "Merci !", "form.ok.p": "Vos informations ont bien été reçues. Vous recevrez sous peu un e-mail avec l'accès à votre entretien.", "form.ok.close": "Fermer"
   }
 };
-const DE_TITLE="Unternehmerzwilling — Wissen sichern für die Unternehmensnachfolge";
-const FR_TITLE="Jumeau de l'entrepreneur — préserver le savoir pour la succession";
-const origDE={};
-function cacheDE(){document.querySelectorAll('[data-i18n]').forEach(el=>{origDE[el.getAttribute('data-i18n')]=el.innerHTML;});}
-function setLang(lang){
-  const r=document.documentElement;r.setAttribute('lang',lang);
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k=el.getAttribute('data-i18n');
-    if(lang==='fr'){ if(I18N.fr[k]!==undefined) el.innerHTML=I18N.fr[k]; }
-    else { if(origDE[k]!==undefined) el.innerHTML=origDE[k]; }
+const DE_TITLE = "Unternehmerzwilling — Wissen sichern für die Unternehmensnachfolge";
+const FR_TITLE = "Jumeau de l'entrepreneur — préserver le savoir pour la succession";
+const origDE = {};
+function cacheDE() { document.querySelectorAll('[data-i18n]').forEach(el => { origDE[el.getAttribute('data-i18n')] = el.innerHTML; }); }
+function setLang(lang) {
+  const r = document.documentElement; r.setAttribute('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (lang === 'fr') { if (I18N.fr[k] !== undefined) el.innerHTML = I18N.fr[k]; }
+    else { if (origDE[k] !== undefined) el.innerHTML = origDE[k]; }
   });
-  document.title = lang==='fr'?FR_TITLE:DE_TITLE;
-  document.querySelectorAll('.langtog button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang?'true':'false'));
+  document.title = lang === 'fr' ? FR_TITLE : DE_TITLE;
+  document.querySelectorAll('.langtog button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
 }
 cacheDE();
-document.querySelectorAll('.langtog button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+document.querySelectorAll('.langtog button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
 /* ---- theme toggle ---- */
-(function(){const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
- let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';r.setAttribute('data-theme',d);
- function icon(){t.innerHTML=d==='dark'
-   ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-   :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';}
- icon();t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);icon();});})();
+(function () {
+  const t = document.querySelector('[data-theme-toggle]'), r = document.documentElement;
+  let d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; r.setAttribute('data-theme', d);
+  function icon() {
+    t.innerHTML = d === 'dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+  icon(); t.addEventListener('click', () => { d = d === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', d); icon(); });
+})();
 
 /* ---- modal ---- */
-const modal=document.getElementById('formModal');
-const formView=document.getElementById('formView'), successView=document.getElementById('successView');
-function closeForm(){modal.classList.remove('open');document.body.style.overflow='';}
-document.querySelectorAll('[data-open-form]').forEach(b=>b.addEventListener('click',onStartInterviewClicked));
-document.querySelectorAll('[data-close-form]').forEach(b=>b.addEventListener('click',closeForm));
-modal.addEventListener('click',e=>{if(e.target===modal)closeForm();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeForm();});
+const modal = document.getElementById('formModal');
+const formView = document.getElementById('formView'), successView = document.getElementById('successView');
+function closeForm() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+document.querySelectorAll('[data-open-form]').forEach(b => b.addEventListener('click', onStartInterviewClicked));
+document.querySelectorAll('[data-close-form]').forEach(b => b.addEventListener('click', closeForm));
+modal.addEventListener('click', e => { if (e.target === modal) closeForm(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeForm(); });
 
 document.getElementById("interviewForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -115,12 +119,12 @@ document.getElementById("interviewForm").addEventListener("submit", async (e) =>
 });
 
 /* ---- scroll reveal ---- */
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }) }, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 (function () {
   if (window === window.top) return;
 
-  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const allowedParentOrigins = ["https://www.perplexity.ai", "https://perplexity.ai", "https://testing.perplexity.ai", "https://staging.perplexity.ai", "https://*.preview.i.perplexity.ai", "http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:5173", "http://127.0.0.1:5173"];
   const MAX_FONT_BYTES = 500 * 1024;
   const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
   let scrollForwarding = false;
@@ -139,8 +143,8 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       }
       const pattern = new RegExp(
         "^" +
-          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
-          "$",
+        entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+        "$",
       );
       if (pattern.test(origin)) return true;
     }
@@ -169,7 +173,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     if (!trustedTopOrigin) return;
     try {
       window.top.postMessage(message, trustedTopOrigin);
-    } catch (_error) {}
+    } catch (_error) { }
   }
 
   function inlineAll(original, clone) {
@@ -191,7 +195,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
         }
         clone.style.cssText = parts.join("");
       }
-    } catch (_error) {}
+    } catch (_error) { }
 
     const originalChildren = original.children;
     const clonedChildren = clone.children;
@@ -362,7 +366,7 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
       if (document.fonts && document.fonts.ready) {
         try {
           await document.fonts.ready;
-        } catch (_error) {}
+        } catch (_error) { }
       }
 
       const clone = document.documentElement.cloneNode(true);
