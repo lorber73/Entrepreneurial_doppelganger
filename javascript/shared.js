@@ -26,12 +26,14 @@ export const getUserMe = async () => {
 };
 
 export const onStartInterviewClicked = () => {
-    if (isLoggedIn) {
+    if (isLoggedIn()) {
         window.location.href = "/chat/";
     } else {
         openForm()
     }
 }
+
+const modal = document.getElementById('formModal');
 
 export const openForm = () => {
     formView.style.display = 'block';
