@@ -1,5 +1,5 @@
-import de from "../../locales/de.js";
-import fr from "../../locales/fr.js";
+import de from "../locales/de.js";
+import fr from "../locales/fr.js";
 
 const languages = {
   de,
@@ -68,4 +68,3 @@ export const updateTranslations = () => {
     }
   }
 }
-

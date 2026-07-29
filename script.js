@@ -1,4 +1,4 @@
-import { onStartInterviewClicked } from "./javascript/shared.js";
+import { onStartInterviewClicked } from "./javascript/shared/shared.js";
 
 /* ---- i18n ---- */
 const I18N = {

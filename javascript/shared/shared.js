@@ -1,3 +1,18 @@
+import { initLanguage, setLanguage} from "../shared/i18n.js";
+
+export const initPage = () => {
+    initLanguage()
+
+    const setLang = (lang) =>{
+        const r=document.documentElement;r.setAttribute('lang',lang);
+        document.querySelectorAll('.langtog button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang?'true':'false'));
+        console.log(lang)
+        setLanguage(lang)
+    }
+
+    document.querySelectorAll('.langtog button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+}
+
 export const isLoggedIn = () => {
     return document.cookie.includes("token=");
 }

@@ -1,7 +1,7 @@
-import { getUserMe, isLoggedIn } from "../javascript/shared.js";
-import { initLanguage, setLanguage, t, updateTranslations } from "../javascript/i18n.js";
+import { initPage, getUserMe, isLoggedIn } from "../shared/shared.js";
+import { initLanguage, setLanguage, t, updateTranslations } from "../shared/i18n.js";
 
-initLanguage()
+initPage();
 
 const redirectToLogin = () => {
     window.location.href = "/login/";
