@@ -57,3 +57,9 @@ export const openForm = () => {
     document.body.style.overflow = 'hidden';
     setTimeout(() => document.getElementById('firstname').focus(), 50);
 }
+
+export const redirectToLogin = () => {
+    const current = encodeURIComponent(window.location.pathname + window.location.search);
+    window.location.href = `/login/?redirect=${current}`;
+    console.log("User is not logged in or login expired, redirecting to login page.")
+}

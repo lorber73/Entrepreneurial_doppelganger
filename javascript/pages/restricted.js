@@ -1,12 +1,7 @@
-import { initPage, getUserMe, isLoggedIn } from "../shared/shared.js";
+import { initPage, getUserMe, isLoggedIn, redirectToLogin } from "../shared/shared.js";
 import { t, updateTranslations } from "../shared/i18n.js";
 
 initPage();
-
-const redirectToLogin = () => {
-    window.location.href = "/login/";
-    console.log("User is not logged in or login expired, redirecting to login page.")
-}
 
 if (!isLoggedIn()) {
     redirectToLogin()
